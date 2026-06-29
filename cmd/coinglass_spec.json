@@ -1,0 +1,3889 @@
+{
+  "version": "v4",
+  "base_url": "https://open-api-v4.coinglass.com",
+  "auth_header": "CG-API-KEY",
+  "total_endpoints": 156,
+  "categories": [
+    "ETF > Bitcoin",
+    "ETF > Ethereum",
+    "ETF > Grayscale",
+    "ETF > Solana",
+    "ETF > XRP",
+    "Futures > Funding Rate",
+    "Futures > Hyperliquid",
+    "Futures > Liquidation",
+    "Futures > Long/Short Ratio",
+    "Futures > Open Interest",
+    "Futures > Orderbook",
+    "Futures > Taker Buy/Sell",
+    "Futures > Trading Market",
+    "Indicator > Bitcoin",
+    "Indicator > Futures",
+    "Indicator > Market",
+    "Indicator > Spot",
+    "On-Chain > Exchange Data",
+    "On-Chain > Token",
+    "On-Chain > Transactions",
+    "Options",
+    "Other",
+    "Spot > Orderbook",
+    "Spot > Taker Buy/Sell",
+    "Spot > Trading Market"
+  ],
+  "endpoints": [
+    {
+      "title": "Supported Coins",
+      "path": "/api/futures/supported-coins",
+      "category": "Futures > Trading Market",
+      "doc_url": "https://docs.coinglass.com/reference/coins",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Supported Exchanges",
+      "path": "/api/futures/supported-exchanges",
+      "category": "Futures > Trading Market",
+      "doc_url": "https://docs.coinglass.com/reference/supported-exchanges",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Supported Exchange and Pairs",
+      "path": "/api/futures/supported-exchange-pairs",
+      "category": "Futures > Trading Market",
+      "doc_url": "https://docs.coinglass.com/reference/instruments",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": false,
+          "description": "Filters the results to return only trading pairs from the specified exchange."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Coins Markets",
+      "path": "/api/futures/coins-markets",
+      "category": "Futures > Trading Market",
+      "doc_url": "https://docs.coinglass.com/reference/coins-markets",
+      "parameters": [
+        {
+          "name": "exchange_list",
+          "type": "string",
+          "required": false,
+          "description": "Comma-separated exchange names (e.g., \"binance, okx, bybit\"). Retrieve supported exchanges via the 'supported-exchange-pairs' API."
+        },
+        {
+          "name": "per_page",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per page."
+        },
+        {
+          "name": "page",
+          "type": "string",
+          "required": false,
+          "description": "Page number for pagination, default: 1."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Pairs Markets",
+      "path": "/api/futures/pairs-markets",
+      "category": "Futures > Trading Market",
+      "doc_url": "https://docs.coinglass.com/reference/pairs-markets",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading coin ,(查询Binance交易所需要加USDT后缀,如BTCUSDT).Retrieve supported coins via the 'supported-coins' API."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Coins Price Change",
+      "path": "/api/futures/coins-price-change",
+      "category": "Futures > Trading Market",
+      "doc_url": "https://docs.coinglass.com/reference/coins-price-change",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Price History (OHLC)",
+      "path": "/api/futures/price/history",
+      "category": "Futures > Trading Market",
+      "doc_url": "https://docs.coinglass.com/reference/price-ohlc-history",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name, e.g. Binance"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol, e.g. BTCUSDT"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval: 1m,5m,15m,30m,1h,4h,12h,1d"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Delisted Pairs",
+      "path": "/api/futures/delisted-exchange-pairs",
+      "category": "Futures > Trading Market",
+      "doc_url": "https://docs.coinglass.com/reference/delisted-exchange-and-pair",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Exchange Rank",
+      "path": "/api/futures/exchange-rank",
+      "category": "Futures > Trading Market",
+      "doc_url": "https://docs.coinglass.com/reference/exchange-list",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "OI History (OHLC)",
+      "path": "/api/futures/open-interest/history",
+      "category": "Futures > Open Interest",
+      "doc_url": "https://docs.coinglass.com/reference/oi-ohlc-histroy",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name, e.g. Binance"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol, e.g. BTCUSDT"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval: 1m,5m,15m,30m,1h,4h,12h,1d"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request.  Default 1000, Max 1000"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false,
+          "description": "Unit for the returned data, choose between 'usd' or 'coin'."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "OI Aggregated History (OHLC)",
+      "path": "/api/futures/open-interest/aggregated-history",
+      "category": "Futures > Open Interest",
+      "doc_url": "https://docs.coinglass.com/reference/oi-ohlc-aggregated-history",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval: 1m,5m,15m,30m,1h,4h,12h,1d"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request.  Default: 1000, Maximum: 1000"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false,
+          "description": "Unit for the returned data, choose between 'usd' or 'coin'."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "OI Aggregated Stablecoin Margin History (OHLC)",
+      "path": "/api/futures/open-interest/aggregated-stablecoin-history",
+      "category": "Futures > Open Interest",
+      "doc_url": "https://docs.coinglass.com/reference/oi-ohlc-aggregated-stablecoin-margin-history",
+      "parameters": [
+        {
+          "name": "exchange_list",
+          "type": "string",
+          "required": false,
+          "description": "Comma-separated exchange names"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval: 1m,5m,15m,30m,1h,4h,12h,1d"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request. Default: 1000, Maximum: 1000"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "OI Aggregated Coin Margin History (OHLC)",
+      "path": "/api/futures/open-interest/aggregated-coin-margin-history",
+      "category": "Futures > Open Interest",
+      "doc_url": "https://docs.coinglass.com/reference/oi-ohlc-aggregated-coin-margin-history",
+      "parameters": [
+        {
+          "name": "exchange_list",
+          "type": "string",
+          "required": false,
+          "description": "Comma-separated exchange names"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval: 1m,5m,15m,30m,1h,4h,12h,1d"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request.  Default: 1000, Maximum: 1000"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "OI Exchange List",
+      "path": "/api/futures/open-interest/exchange-list",
+      "category": "Futures > Open Interest",
+      "doc_url": "https://docs.coinglass.com/reference/oi-exchange-list",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": false,
+          "description": "Coin symbol, e.g. BTC"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "OI Exchange History Chart",
+      "path": "/api/futures/open-interest/exchange-history-chart",
+      "category": "Futures > Open Interest",
+      "doc_url": "https://docs.coinglass.com/reference/oi-exchange-history-chart",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC"
+        },
+        {
+          "name": "range",
+          "type": "string",
+          "required": true,
+          "description": "Time range: 4h,12h,24h,7d,30d,90d,180d,1y"
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false,
+          "description": "Unit for the returned data, choose between 'usd' or 'coin'."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "FR History (OHLC)",
+      "path": "/api/futures/funding-rate/history",
+      "category": "Futures > Funding Rate",
+      "doc_url": "https://docs.coinglass.com/reference/fr-ohlc-histroy",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name, e.g. Binance"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol, e.g. BTCUSDT"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval: 1m,5m,15m,30m,1h,4h,12h,1d"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request.  Default: 1000, Maximum: 1000"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "FR OI Weight History (OHLC)",
+      "path": "/api/futures/funding-rate/oi-weight-history",
+      "category": "Futures > Funding Rate",
+      "doc_url": "https://docs.coinglass.com/reference/oi-weight-ohlc-history",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval: 1m,5m,15m,30m,1h,4h,12h,1d"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request. Default: 1000, Maximum: 1000"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in seconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in seconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "FR Vol Weight History (OHLC)",
+      "path": "/api/futures/funding-rate/vol-weight-history",
+      "category": "Futures > Funding Rate",
+      "doc_url": "https://docs.coinglass.com/reference/vol-weight-ohlc-history",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval: 1m,5m,15m,30m,1h,4h,12h,1d"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request. Default: 1000, Maximum: 1000"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "FR Exchange List",
+      "path": "/api/futures/funding-rate/exchange-list",
+      "category": "Futures > Funding Rate",
+      "doc_url": "https://docs.coinglass.com/reference/fr-exchange-list",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "FR Cumulative Exchange List",
+      "path": "/api/futures/funding-rate/accumulated-exchange-list",
+      "category": "Futures > Funding Rate",
+      "doc_url": "https://docs.coinglass.com/reference/cumulative-exchange-list",
+      "parameters": [
+        {
+          "name": "range",
+          "type": "string",
+          "required": true,
+          "description": "Time range for the data (e.g.,1d, 7d, 30d, 365d)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "FR Arbitrage",
+      "path": "/api/futures/funding-rate/arbitrage",
+      "category": "Futures > Funding Rate",
+      "doc_url": "https://docs.coinglass.com/reference/fr-arbitrage",
+      "parameters": [
+        {
+          "name": "usd",
+          "type": "string",
+          "required": true,
+          "description": "Investment principal for arbitrage (e.g., 10000)."
+        },
+        {
+          "name": "exchange_list",
+          "type": "string",
+          "required": false,
+          "description": "List of exchange names to retrieve data from (e.g.,  'Binance,OKX,Bybit')"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Global Account Ratio",
+      "path": "/api/futures/global-long-short-account-ratio/history",
+      "category": "Futures > Long/Short Ratio",
+      "doc_url": "https://docs.coinglass.com/reference/global-longshort-account-ratio",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name, e.g. Binance"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC,(查询Binance交易所需要加USDT后缀,如BTCUSDT)"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval: 1m,5m,15m,30m,1h,4h,12h,1d"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request.  Default: 1000, Maximum: 1000"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Top Account Ratio History",
+      "path": "/api/futures/top-long-short-account-ratio/history",
+      "category": "Futures > Long/Short Ratio",
+      "doc_url": "https://docs.coinglass.com/reference/top-longshort-account-ratio",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name, e.g. Binance"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTCUSDT"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval: 1m,5m,15m,30m,1h,4h,12h,1d"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request.  Default: 1000, Maximum: 1000"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Top Position Ratio History",
+      "path": "/api/futures/top-long-short-position-ratio/history",
+      "category": "Futures > Long/Short Ratio",
+      "doc_url": "https://docs.coinglass.com/reference/top-longshort-position-ratio",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name, e.g. Binance"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval: 1m,5m,15m,30m,1h,4h,12h,1d"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request.  Default: 1000, Maximum: 1000"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Exchange Taker Buy/Sell Ratio",
+      "path": "/api/futures/taker-buy-sell-volume/exchange-list",
+      "category": "Futures > Long/Short Ratio",
+      "doc_url": "https://docs.coinglass.com/reference/taker-buysell-volume-exchange-list",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading coin ,(查询Binance交易所需要加USDT后缀,如BTCUSDT).  Retrieve supported coins via the 'supported-coins' API."
+        },
+        {
+          "name": "range",
+          "type": "string",
+          "required": true,
+          "description": "Time range for the data (e.g., 5m, 15m, 30m, 1h, 4h,12h, 24h)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Net Long/Short Position",
+      "path": "/api/futures/net-position/history",
+      "category": "Futures > Long/Short Ratio",
+      "doc_url": "https://docs.coinglass.com/reference/net-position",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name, e.g. Binance"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval: 1m,5m,15m,30m,1h,4h,12h,1d"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Net Long/Short Position (v2)",
+      "path": "/api/futures/v2/net-position/history",
+      "category": "Futures > Long/Short Ratio",
+      "doc_url": "https://docs.coinglass.com/reference/net-position-v2",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name, e.g. Binance"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval: 1m,5m,15m,30m,1h,4h,12h,1d"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request. Default: 1000, Maximum: 1000"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Pair Liquidation History",
+      "path": "/api/futures/liquidation/history",
+      "category": "Futures > Liquidation",
+      "doc_url": "https://docs.coinglass.com/reference/liquidation-history",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name, e.g. Binance"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol, e.g. BTCUSDT"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval: 1m,5m,15m,30m,1h,4h,12h,1d"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request.  Default: 1000, Maximum: 1000"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Coin Liquidation History",
+      "path": "/api/futures/liquidation/aggregated-history",
+      "category": "Futures > Liquidation",
+      "doc_url": "https://docs.coinglass.com/reference/aggregated-liquidation-history",
+      "parameters": [
+        {
+          "name": "exchange_list",
+          "type": "string",
+          "required": false,
+          "description": "Comma-separated exchange names"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval: 1m,5m,15m,30m,1h,4h,12h,1d"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request. Default: 1000, Maximum: 1000."
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Liquidation Coin List",
+      "path": "/api/futures/liquidation/coin-list",
+      "category": "Futures > Liquidation",
+      "doc_url": "https://docs.coinglass.com/reference/liquidation-coin-list",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Futures exchange names (e.g., Binance, OKX) .Retrieve supported exchanges via the 'supported-exchange-pair' API."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Liquidation Exchange List",
+      "path": "/api/futures/liquidation/exchange-list",
+      "category": "Futures > Liquidation",
+      "doc_url": "https://docs.coinglass.com/reference/liquidation-exchange-list",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": false,
+          "description": "Trading coin ,(查询Binance交易所需要加USDT后缀,如BTCUSDT).  Retrieve supported coins via the 'supported-coins' API. When symbol = '', return total liquidations across all cryptocurrencies."
+        },
+        {
+          "name": "range",
+          "type": "string",
+          "required": true,
+          "description": "Time range for data aggregation.  Supported values: 1h, 4h, 12h, 24h."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Liquidation Order",
+      "path": "/api/futures/liquidation/order",
+      "category": "Futures > Liquidation",
+      "doc_url": "https://docs.coinglass.com/reference/liquidation-order",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": false,
+          "description": "Exchange name, e.g. Binance"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": false,
+          "description": "Trading pair symbol, e.g. BTCUSDT"
+        },
+        {
+          "name": "min_liquidation_amount",
+          "type": "number",
+          "required": false,
+          "description": "Minimum liquidation amount filter"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Pair Liquidation Heatmap Model1",
+      "path": "/api/futures/liquidation/heatmap/model1",
+      "category": "Futures > Liquidation",
+      "doc_url": "https://docs.coinglass.com/reference/liquidation-heatmap",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name, e.g. Binance"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol, e.g. BTCUSDT"
+        },
+        {
+          "name": "range",
+          "type": "string",
+          "required": true,
+          "description": "Time range: 12h,24h,3d,7d,30d,90d,180d,1y"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Pair Liquidation Heatmap Model2",
+      "path": "/api/futures/liquidation/heatmap/model2",
+      "category": "Futures > Liquidation",
+      "doc_url": "https://docs.coinglass.com/reference/liquidation-heatmap-model2",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name, e.g. Binance"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol, e.g. BTCUSDT"
+        },
+        {
+          "name": "range",
+          "type": "string",
+          "required": true,
+          "description": "Time range: 12h,24h,3d,7d,30d,90d,180d,1y"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Pair Liquidation Heatmap Model3",
+      "path": "/api/futures/liquidation/heatmap/model3",
+      "category": "Futures > Liquidation",
+      "doc_url": "https://docs.coinglass.com/reference/liquidation-heatmap-model3",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name, e.g. Binance"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol, e.g. BTCUSDT"
+        },
+        {
+          "name": "range",
+          "type": "string",
+          "required": true,
+          "description": "Time range: 12h,24h,3d,7d,30d,90d,180d,1y"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Coin Liquidation Heatmap Model1",
+      "path": "/api/futures/liquidation/aggregated-heatmap/model1",
+      "category": "Futures > Liquidation",
+      "doc_url": "https://docs.coinglass.com/reference/liquidation-aggregate-heatmap",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC"
+        },
+        {
+          "name": "range",
+          "type": "string",
+          "required": true,
+          "description": "Time range: 12h,24h,3d,7d,30d,90d,180d,1y"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Coin Liquidation Heatmap Model2",
+      "path": "/api/futures/liquidation/aggregated-heatmap/model2",
+      "category": "Futures > Liquidation",
+      "doc_url": "https://docs.coinglass.com/reference/liquidation-aggregate-heatmap-model2",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC"
+        },
+        {
+          "name": "range",
+          "type": "string",
+          "required": true,
+          "description": "Time range: 12h,24h,3d,7d,30d,90d,180d,1y"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Coin Liquidation Heatmap Model3",
+      "path": "/api/futures/liquidation/aggregated-heatmap/model3",
+      "category": "Futures > Liquidation",
+      "doc_url": "https://docs.coinglass.com/reference/liquidation-aggregated-heatmap-model3",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC"
+        },
+        {
+          "name": "range",
+          "type": "string",
+          "required": true,
+          "description": "Time range: 12h,24h,3d,7d,30d,90d,180d,1y"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Pair Liquidation Map",
+      "path": "/api/futures/liquidation/map",
+      "category": "Futures > Liquidation",
+      "doc_url": "https://docs.coinglass.com/reference/liquidation-map",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name, e.g. Binance"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol, e.g. BTCUSDT"
+        },
+        {
+          "name": "range",
+          "type": "string",
+          "required": true,
+          "description": "Time range: 1d,3d,7d"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Coin Liquidation Map",
+      "path": "/api/futures/liquidation/aggregated-map",
+      "category": "Futures > Liquidation",
+      "doc_url": "https://docs.coinglass.com/reference/liquidation-aggregated-map",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC"
+        },
+        {
+          "name": "range",
+          "type": "string",
+          "required": true,
+          "description": "Time range: 1d,7d,30d"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Liquidation Max Pain",
+      "path": "/api/futures/liquidation/max-pain",
+      "category": "Futures > Liquidation",
+      "doc_url": "https://docs.coinglass.com/reference/liquidation-max-pain",
+      "parameters": [
+        {
+          "name": "range",
+          "type": "string",
+          "required": false,
+          "description": "Time interval for data aggregation. Supported values: 12h, 24h, 48h, 3d, 7d, 14d, 30d"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Pair Orderbook Bid&Ask(±range)",
+      "path": "/api/futures/orderbook/ask-bids-history",
+      "category": "Futures > Orderbook",
+      "doc_url": "https://docs.coinglass.com/reference/futures-orderbook-history",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name, e.g. Binance"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol, e.g. BTCUSDT"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval: 1m,5m,15m,30m,1h,4h,1d"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request. Default: 1000, Maximum: 1000."
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "range",
+          "type": "string",
+          "required": false,
+          "description": "Depth percentage (e.g., 0.25, 0.5, 0.75, 1, 2, 3, 5, 10)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Coin Aggregated Orderbook Bid&Ask(±range)",
+      "path": "/api/futures/orderbook/aggregated-ask-bids-history",
+      "category": "Futures > Orderbook",
+      "doc_url": "https://docs.coinglass.com/reference/futures-aggregated-orderbook-history",
+      "parameters": [
+        {
+          "name": "exchange_list",
+          "type": "string",
+          "required": false,
+          "description": "Comma-separated exchange names"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval: 1m,5m,15m,30m,1h,4h,1d"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request. Default: 1000, Maximum: 1000."
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "range",
+          "type": "string",
+          "required": false,
+          "description": "Depth percentage (e.g., 0.25, 0.5, 0.75, 1, 2, 3, 5, 10)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Orderbook Heatmap",
+      "path": "/api/futures/orderbook/history",
+      "category": "Futures > Orderbook",
+      "doc_url": "https://docs.coinglass.com/reference/orderbook-heatmap",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name, e.g. Binance"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol, e.g. BTCUSDT"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": false,
+          "description": "Time interval"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1723625037000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1723626037000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Large Open Orders (Order Book)",
+      "path": "/api/futures/orderbook/large-limit-order",
+      "category": "Futures > Orderbook",
+      "doc_url": "https://docs.coinglass.com/reference/large-orderbook",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name, e.g. Binance"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol, e.g. BTCUSDT"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Large Open Orders (Order Book History)",
+      "path": "/api/futures/orderbook/large-limit-order-history",
+      "category": "Futures > Orderbook",
+      "doc_url": "https://docs.coinglass.com/reference/large-orderbook-history",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name, e.g. Binance"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol, e.g. BTCUSDT"
+        },
+        {
+          "name": "state",
+          "type": "integer",
+          "required": false,
+          "description": "Order state filter"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": true,
+          "description": "Start timestamp in milliseconds (e.g., 1723625037000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": true,
+          "description": "End timestamp in milliseconds (e.g., 1723626037000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Hyperliquid Whale Alert",
+      "path": "/api/hyperliquid/whale-alert",
+      "category": "Futures > Hyperliquid",
+      "doc_url": "https://docs.coinglass.com/reference/hyperliquid-whale-alert",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Hyperliquid Whale Position",
+      "path": "/api/hyperliquid/whale-position",
+      "category": "Futures > Hyperliquid",
+      "doc_url": "https://docs.coinglass.com/reference/hyperliquid-whale-position",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Hyperliquid Wallet Positions by Coin",
+      "path": "/api/hyperliquid/position",
+      "category": "Futures > Hyperliquid",
+      "doc_url": "https://docs.coinglass.com/reference/hyperliquid-position",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC"
+        },
+        {
+          "name": "current_page",
+          "type": "string",
+          "required": false,
+          "description": "Current page number being returned"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Hyperliquid Wallet Positions by Address",
+      "path": "/api/hyperliquid/user-position",
+      "category": "Futures > Hyperliquid",
+      "doc_url": "https://docs.coinglass.com/reference/hyperliquid-user-position",
+      "parameters": [
+        {
+          "name": "userAddress",
+          "type": "string",
+          "required": true,
+          "description": "Wallet address"
+        },
+        {
+          "name": "user_address",
+          "type": "string",
+          "required": true,
+          "description": "User Address"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Hyperliquid Wallet Positions Distribution",
+      "path": "/api/hyperliquid/wallet/position-distribution",
+      "category": "Futures > Hyperliquid",
+      "doc_url": "https://docs.coinglass.com/reference/hyperliquid-wallet-position-distribution",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Hyperliquid Wallet PNL Distribution",
+      "path": "/api/hyperliquid/wallet/pnl-distribution",
+      "category": "Futures > Hyperliquid",
+      "doc_url": "https://docs.coinglass.com/reference/hyperliquid-wallet-pnl-distribution",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Pair Taker Buy/Sell History",
+      "path": "/api/futures/v2/taker-buy-sell-volume/history",
+      "category": "Futures > Taker Buy/Sell",
+      "doc_url": "https://docs.coinglass.com/reference/taker-buysell-volume",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name, e.g. Binance"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol, e.g. BTCUSDT"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval: m1,m5,m15,m30,h1,h4,h12,d1"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request.  Default: 1000, Maximum: 1000"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Coin Taker Buy/Sell History",
+      "path": "/api/futures/aggregated-taker-buy-sell-volume/history",
+      "category": "Futures > Taker Buy/Sell",
+      "doc_url": "https://docs.coinglass.com/reference/aggregated-taker-buysell-volume-history",
+      "parameters": [
+        {
+          "name": "exchange_list",
+          "type": "string",
+          "required": true,
+          "description": "Comma-separated exchange names"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval: m1,m5,m15,m30,h1,h4,h12,d1"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request.  Default: 1000, Maximum: 1000"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false,
+          "description": "Unit for the returned data, choose between 'usd' or 'coin'."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Footprint History (90d)",
+      "path": "/api/futures/volume/footprint-history",
+      "category": "Futures > Taker Buy/Sell",
+      "doc_url": "https://docs.coinglass.com/reference/futures-footprint",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name, e.g. Binance"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol, e.g. BTCUSDT"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval: 1h,4h"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results per request. Default: 1000, Maximum: 1000"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Cumulative Volume Delta (CVD)",
+      "path": "/api/futures/cvd/history",
+      "category": "Futures > Taker Buy/Sell",
+      "doc_url": "https://docs.coinglass.com/reference/futures-cvd-history",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name, e.g. Binance"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol, e.g. BTCUSDT"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results per request. Default: 1000, Maximum: 1000"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000).  The starting timestamp from which CVD calculation begins."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Aggregated Cumulative Volume Delta (CVD)",
+      "path": "/api/futures/aggregated-cvd/history",
+      "category": "Futures > Taker Buy/Sell",
+      "doc_url": "https://docs.coinglass.com/reference/futures-aggregated-cvd-history",
+      "parameters": [
+        {
+          "name": "exchange_list",
+          "type": "string",
+          "required": false,
+          "description": "Comma-separated exchange names"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results per request.Default: 1000, Maximum: 4500"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000).   The starting timestamp from which CVD calculation begins."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false,
+          "description": "Unit for the returned data, choose between 'usd' or 'coin'.  Default: 'usd'"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Coin NetFlow",
+      "path": "/api/futures/netflow-list",
+      "category": "Futures > Taker Buy/Sell",
+      "doc_url": "https://docs.coinglass.com/reference/futures-netflow-list",
+      "parameters": [
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results per page."
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page number for pagination, default: 1."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Spot Supported Coins",
+      "path": "/api/spot/supported-coins",
+      "category": "Spot > Trading Market",
+      "doc_url": "https://docs.coinglass.com/reference/spot-supported-coins",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Spot Supported Exchange and Pairs",
+      "path": "/api/spot/supported-exchange-pairs",
+      "category": "Spot > Trading Market",
+      "doc_url": "https://docs.coinglass.com/reference/spot-suported-exchange-pairs",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Spot Coins Markets",
+      "path": "/api/spot/coins-markets",
+      "category": "Spot > Trading Market",
+      "doc_url": "https://docs.coinglass.com/reference/spot-coins-markets",
+      "parameters": [
+        {
+          "name": "per_page",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per page."
+        },
+        {
+          "name": "page",
+          "type": "string",
+          "required": false,
+          "description": "Page number for pagination, default: 1."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Spot Pairs Markets",
+      "path": "/api/spot/pairs-markets",
+      "category": "Spot > Trading Market",
+      "doc_url": "https://docs.coinglass.com/reference/spot-pairs-markets",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": false,
+          "description": "Coin symbol, e.g. BTC"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Spot Price OHLC History",
+      "path": "/api/spot/price/history",
+      "category": "Spot > Trading Market",
+      "doc_url": "https://docs.coinglass.com/reference/price-history",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name, e.g. Binance"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval: 1m,5m,15m,30m,1h,4h,12h,1d"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request. Default: 1000, Maximum: 1000."
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Spot Pair Orderbook Bid&Ask(±range)",
+      "path": "/api/spot/orderbook/ask-bids-history",
+      "category": "Spot > Orderbook",
+      "doc_url": "https://docs.coinglass.com/reference/spot-orderbook-history",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request. Default: 1000, Maximum: 1000."
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "range",
+          "type": "string",
+          "required": false,
+          "description": "Depth percentage (e.g., 0.25, 0.5, 0.75, 1, 2, 3, 5, 10)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Spot Coin Orderbook Bid&Ask(±range)",
+      "path": "/api/spot/orderbook/aggregated-ask-bids-history",
+      "category": "Spot > Orderbook",
+      "doc_url": "https://docs.coinglass.com/reference/spot-aggregated-history",
+      "parameters": [
+        {
+          "name": "exchange_list",
+          "type": "string",
+          "required": false,
+          "description": "Comma-separated exchange names"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request. Default: 1000, Maximum: 1000."
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "range",
+          "type": "string",
+          "required": false,
+          "description": "Depth percentage (e.g., 0.25, 0.5, 0.75, 1, 2, 3, 5, 10)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Spot Orderbook Heatmap",
+      "path": "/api/spot/orderbook/history",
+      "category": "Spot > Orderbook",
+      "doc_url": "https://docs.coinglass.com/reference/orderbook-history-1",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": false,
+          "description": "Time interval"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request. Default: 100, Maximum: 100.  Historical range – 1m: 3 days, 5m: 15 days, others: 150 days."
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Spot Large Orderbook",
+      "path": "/api/spot/orderbook/large-limit-order",
+      "category": "Spot > Orderbook",
+      "doc_url": "https://docs.coinglass.com/reference/large-limit-order-1",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Spot Large Orderbook History",
+      "path": "/api/spot/orderbook/large-limit-order-history",
+      "category": "Spot > Orderbook",
+      "doc_url": "https://docs.coinglass.com/reference/large-orderbook-history-2",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol"
+        },
+        {
+          "name": "state",
+          "type": "integer",
+          "required": false,
+          "description": "Order state filter"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Spot Pair Taker Buy/Sell History",
+      "path": "/api/spot/taker-buy-sell-volume/history",
+      "category": "Spot > Taker Buy/Sell",
+      "doc_url": "https://docs.coinglass.com/reference/spot-taker-buysell-ratio-history",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request.  Default: 1000, Maximum: 1000"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Spot Coin Taker Buy/Sell History",
+      "path": "/api/spot/aggregated-taker-buy-sell-volume/history",
+      "category": "Spot > Taker Buy/Sell",
+      "doc_url": "https://docs.coinglass.com/reference/spot-aggregated-taker-buysell-history",
+      "parameters": [
+        {
+          "name": "exchange_list",
+          "type": "string",
+          "required": false,
+          "description": "Comma-separated exchange names"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request.  Default: 1000, Maximum: 1000"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false,
+          "description": "Unit for the returned data, choose between 'usd' or 'coin'."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Spot Footprint History (90d)",
+      "path": "/api/spot/volume/footprint-history",
+      "category": "Spot > Taker Buy/Sell",
+      "doc_url": "https://docs.coinglass.com/reference/spot-footprint",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval: 1h,4h"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request. Default: 1000, Maximum: 1000"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Spot CVD History",
+      "path": "/api/spot/cvd/history",
+      "category": "Spot > Taker Buy/Sell",
+      "doc_url": "https://docs.coinglass.com/reference/spot-cvd-history",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results per request. Default: 1000, Maximum: 1000"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000).  The starting timestamp from which CVD calculation begins."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false,
+          "description": "Unit for the returned data, choose between 'usd' or 'coin'.   Default: 'usd'"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Spot Aggregated CVD History",
+      "path": "/api/spot/aggregated-cvd/history",
+      "category": "Spot > Taker Buy/Sell",
+      "doc_url": "https://docs.coinglass.com/reference/spot-aggregated-cvd-history",
+      "parameters": [
+        {
+          "name": "exchange_list",
+          "type": "string",
+          "required": false,
+          "description": "Comma-separated exchange names"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results per request. Default: 1000, Maximum: 4500"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000).  The starting timestamp from which CVD calculation begins."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false,
+          "description": "Unit for the returned data, choose between 'usd' or 'coin'.  Default: 'usd'"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Spot Coin NetFlow",
+      "path": "/api/spot/netflow-list",
+      "category": "Spot > Taker Buy/Sell",
+      "doc_url": "https://docs.coinglass.com/reference/spot-netflow-list",
+      "parameters": [
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results per page."
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page number for pagination, default: 1."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Option Max Pain",
+      "path": "/api/option/max-pain",
+      "category": "Options",
+      "doc_url": "https://docs.coinglass.com/reference/option-max-pain",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": false,
+          "description": "Coin symbol, e.g. BTC"
+        },
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Options Info",
+      "path": "/api/option/info",
+      "category": "Options",
+      "doc_url": "https://docs.coinglass.com/reference/info",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": false,
+          "description": "Coin symbol, e.g. BTC"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Options Exchange OI History",
+      "path": "/api/option/exchange-oi-history",
+      "category": "Options",
+      "doc_url": "https://docs.coinglass.com/reference/exchange-open-interest-history",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC"
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false,
+          "description": "Unit type"
+        },
+        {
+          "name": "range",
+          "type": "string",
+          "required": false,
+          "description": "Time range"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Options Exchange Volume History",
+      "path": "/api/option/exchange-vol-history",
+      "category": "Options",
+      "doc_url": "https://docs.coinglass.com/reference/exchange-volume-history",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC"
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false,
+          "description": "Unit type"
+        },
+        {
+          "name": "range",
+          "type": "string",
+          "required": false,
+          "description": "Time range"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Exchange Assets",
+      "path": "/api/exchange/assets",
+      "category": "On-Chain > Exchange Data",
+      "doc_url": "https://docs.coinglass.com/reference/exchange-assets",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name, e.g. Binance"
+        },
+        {
+          "name": "per_page",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per page."
+        },
+        {
+          "name": "page",
+          "type": "string",
+          "required": false,
+          "description": "Page number for pagination, default: 1"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Exchange Balance List",
+      "path": "/api/exchange/balance/list",
+      "category": "On-Chain > Exchange Data",
+      "doc_url": "https://docs.coinglass.com/reference/exchange-balance-list",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": false,
+          "description": "Coin symbol, e.g. BTC"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Exchange Balance Chart",
+      "path": "/api/exchange/balance/chart",
+      "category": "On-Chain > Exchange Data",
+      "doc_url": "https://docs.coinglass.com/reference/exchange-balance-chart",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Exchange On-chain Transfers (ERC-20)",
+      "path": "/api/exchange/chain/tx/list",
+      "category": "On-Chain > Transactions",
+      "doc_url": "https://docs.coinglass.com/reference/exchange-onchain-transfers",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": false,
+          "description": "Must be a token symbol supported by the ERC-20 protocol on the Ethereum (ETH) network."
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1706089927315)."
+        },
+        {
+          "name": "min_usd",
+          "type": "string",
+          "required": false,
+          "description": "Minimum transfer amount filter, specified in USD."
+        },
+        {
+          "name": "per_page",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per page.  Max:100"
+        },
+        {
+          "name": "page",
+          "type": "string",
+          "required": false,
+          "description": "Page number for pagination, default: 1."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Whale Transfer",
+      "path": "/api/chain/v2/whale-transfer",
+      "category": "On-Chain > Transactions",
+      "doc_url": "https://docs.coinglass.com/reference/whale-transfer",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": false,
+          "description": "Trading coin ,(查询Binance交易所需要加USDT后缀,如BTCUSDT). Retrieve supported coins via the 'supported-coins' API."
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Token Unlock List",
+      "path": "/api/coin/unlock-list",
+      "category": "On-Chain > Token",
+      "doc_url": "https://docs.coinglass.com/reference/coin-unlock-list",
+      "parameters": [
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results per page."
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page number for pagination, default: 1."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Token Vesting",
+      "path": "/api/coin/vesting",
+      "category": "On-Chain > Token",
+      "doc_url": "https://docs.coinglass.com/reference/token-vesting",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. HYPE"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin ETF List",
+      "path": "/api/etf/bitcoin/list",
+      "category": "ETF > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/bitcoin-etfs",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Hong Kong ETF Flows History",
+      "path": "/api/hk-etf/bitcoin/flow-history",
+      "category": "ETF > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/hong-kong-bitcoin-etf-flow-history",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin ETF NetAssets History",
+      "path": "/api/etf/bitcoin/net-assets/history",
+      "category": "ETF > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/bitcoin-etf-netassets-history",
+      "parameters": [
+        {
+          "name": "ticker",
+          "type": "string",
+          "required": false,
+          "description": "ETF ticker symbol (e.g., GBTC, IBIT)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin ETF Flows History",
+      "path": "/api/etf/bitcoin/flow-history",
+      "category": "ETF > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/etf-flows-history",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin ETF Premium/Discount History",
+      "path": "/api/etf/bitcoin/premium-discount/history",
+      "category": "ETF > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/bitcoin-etf-premium-discount-history",
+      "parameters": [
+        {
+          "name": "ticker",
+          "type": "string",
+          "required": false,
+          "description": "ETF ticker symbol (e.g., GBTC, IBIT)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin ETF History",
+      "path": "/api/etf/bitcoin/history",
+      "category": "ETF > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/etf-history",
+      "parameters": [
+        {
+          "name": "ticker",
+          "type": "string",
+          "required": true,
+          "description": "ETF ticker symbol (e.g., GBTC, IBIT)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin ETF Price History",
+      "path": "/api/etf/bitcoin/price/history",
+      "category": "ETF > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/etf-price-ohlc-history",
+      "parameters": [
+        {
+          "name": "ticker",
+          "type": "string",
+          "required": true,
+          "description": "ETF ticker symbol (e.g., GBTC, IBIT)."
+        },
+        {
+          "name": "range",
+          "type": "string",
+          "required": true,
+          "description": "Time range for the data (e.g., 1d,7d,all)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin ETF Detail",
+      "path": "/api/etf/bitcoin/detail",
+      "category": "ETF > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/etf-detail",
+      "parameters": [
+        {
+          "name": "ticker",
+          "type": "string",
+          "required": true,
+          "description": "ETF ticker, e.g. GBTC"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin ETF AUM",
+      "path": "/api/etf/bitcoin/aum",
+      "category": "ETF > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/etf-aum",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Futures exchange names (e.g., Binance, OKX) .Retrieve supported exchanges via the 'support-exchange-pair' API."
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair (e.g., BTCUSDT). Retrieve supported pairs via the 'support-exchange-pair' API."
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval for data aggregation.  Supported values: 1m, 3m, 5m, 15m, 30m, 1h, 4h, 6h, 8h, 12h, 1d, 1w"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request.  Default: 1000, Maximum: 4500"
+        },
+        {
+          "name": "start_time",
+          "type": "integer",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "integer",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "window",
+          "type": "integer",
+          "required": false,
+          "description": "Window size — defines the number of data points used for indicator calculation (e.g., 14 for RSI)."
+        },
+        {
+          "name": "series_type",
+          "type": "string",
+          "required": false,
+          "description": "Price type used in calculation. Supported values: open, high, low, close. Default: close."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Ethereum ETF NetAssets History",
+      "path": "/api/etf/ethereum/net-assets/history",
+      "category": "ETF > Ethereum",
+      "doc_url": "https://docs.coinglass.com/reference/ethereum-etf-netassets-history",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Ethereum ETF List",
+      "path": "/api/etf/ethereum/list",
+      "category": "ETF > Ethereum",
+      "doc_url": "https://docs.coinglass.com/reference/ethereum-etf-list",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Ethereum ETF Flows History",
+      "path": "/api/etf/ethereum/flow-history",
+      "category": "ETF > Ethereum",
+      "doc_url": "https://docs.coinglass.com/reference/ethereum-etf-flows-history",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Grayscale Holdings List",
+      "path": "/api/grayscale/holdings-list",
+      "category": "ETF > Grayscale",
+      "doc_url": "https://docs.coinglass.com/reference/grayscale-holding-list",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Grayscale Premium History",
+      "path": "/api/grayscale/premium-history",
+      "category": "ETF > Grayscale",
+      "doc_url": "https://docs.coinglass.com/reference/grayscale-premium-history",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Supported values: ETC, LTC, BCH, SOL, XLM, LINK, ZEC, MANA, ZEN, FIL, BAT, LPT"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Solana ETF Flows History",
+      "path": "/api/etf/solana/flow-history",
+      "category": "ETF > Solana",
+      "doc_url": "https://docs.coinglass.com/reference/solana-etf-flows-history",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "XRP ETF Flows History",
+      "path": "/api/etf/xrp/flow-history",
+      "category": "ETF > XRP",
+      "doc_url": "https://docs.coinglass.com/reference/xrp-etf-flows-history",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Coin RSI List",
+      "path": "/api/futures/rsi/list",
+      "category": "Indicator > Futures",
+      "doc_url": "https://docs.coinglass.com/reference/futures-rsi-list",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Pair RSI",
+      "path": "/api/futures/indicators/rsi",
+      "category": "Indicator > Futures",
+      "doc_url": "https://docs.coinglass.com/reference/futures-indicators-rsi",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results"
+        },
+        {
+          "name": "start_time",
+          "type": "integer",
+          "required": false,
+          "description": "Start timestamp"
+        },
+        {
+          "name": "end_time",
+          "type": "integer",
+          "required": false,
+          "description": "End timestamp"
+        },
+        {
+          "name": "window",
+          "type": "integer",
+          "required": false,
+          "description": "RSI window period"
+        },
+        {
+          "name": "series_type",
+          "type": "string",
+          "required": false,
+          "description": "Series type: open,high,low,close"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Moving Average (MA)",
+      "path": "/api/futures/indicators/ma",
+      "category": "Indicator > Futures",
+      "doc_url": "https://docs.coinglass.com/reference/futures-indicators-ma",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results"
+        },
+        {
+          "name": "start_time",
+          "type": "integer",
+          "required": false,
+          "description": "Start timestamp"
+        },
+        {
+          "name": "end_time",
+          "type": "integer",
+          "required": false,
+          "description": "End timestamp"
+        },
+        {
+          "name": "window",
+          "type": "integer",
+          "required": false,
+          "description": "MA window period"
+        },
+        {
+          "name": "series_type",
+          "type": "string",
+          "required": false,
+          "description": "Series type: open,high,low,close"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Exponential Moving Average (EMA)",
+      "path": "/api/futures/indicators/ema",
+      "category": "Indicator > Futures",
+      "doc_url": "https://docs.coinglass.com/reference/futures-indicators-ema",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results"
+        },
+        {
+          "name": "start_time",
+          "type": "integer",
+          "required": false,
+          "description": "Start timestamp"
+        },
+        {
+          "name": "end_time",
+          "type": "integer",
+          "required": false,
+          "description": "End timestamp"
+        },
+        {
+          "name": "window",
+          "type": "integer",
+          "required": false,
+          "description": "EMA window period"
+        },
+        {
+          "name": "series_type",
+          "type": "string",
+          "required": false,
+          "description": "Series type: open,high,low,close"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Bollinger Bands (BOLL)",
+      "path": "/api/futures/indicators/boll",
+      "category": "Indicator > Futures",
+      "doc_url": "https://docs.coinglass.com/reference/futures-indicators-boll",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results"
+        },
+        {
+          "name": "start_time",
+          "type": "integer",
+          "required": false,
+          "description": "Start timestamp"
+        },
+        {
+          "name": "end_time",
+          "type": "integer",
+          "required": false,
+          "description": "End timestamp"
+        },
+        {
+          "name": "series_type",
+          "type": "string",
+          "required": false,
+          "description": "Series type"
+        },
+        {
+          "name": "window",
+          "type": "integer",
+          "required": false,
+          "description": "BOLL window period"
+        },
+        {
+          "name": "mult",
+          "type": "number",
+          "required": false,
+          "description": "Standard deviation multiplier"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "MACD",
+      "path": "/api/futures/indicators/macd",
+      "category": "Indicator > Futures",
+      "doc_url": "https://docs.coinglass.com/reference/futures-indicators-macd",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results"
+        },
+        {
+          "name": "start_time",
+          "type": "integer",
+          "required": false,
+          "description": "Start timestamp"
+        },
+        {
+          "name": "end_time",
+          "type": "integer",
+          "required": false,
+          "description": "End timestamp"
+        },
+        {
+          "name": "series_type",
+          "type": "string",
+          "required": false,
+          "description": "Series type"
+        },
+        {
+          "name": "fast_period",
+          "type": "integer",
+          "required": false,
+          "description": "Fast period (default 12)"
+        },
+        {
+          "name": "slow_period",
+          "type": "integer",
+          "required": false,
+          "description": "Slow period (default 26)"
+        },
+        {
+          "name": "signal_period",
+          "type": "integer",
+          "required": false,
+          "description": "Signal period (default 9)"
+        },
+        {
+          "name": "fast_window",
+          "type": "integer",
+          "required": false,
+          "description": "Fast period window size used for indicator calculation (e.g., 12 for MACD)."
+        },
+        {
+          "name": "slow_window",
+          "type": "integer",
+          "required": false,
+          "description": "Slow period window size used for indicator calculation (e.g., 26 for MACD)."
+        },
+        {
+          "name": "signal_window",
+          "type": "integer",
+          "required": false,
+          "description": "Signal line window size used to smooth the fast–slow difference (e.g., 9 for MACD)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Coin MACD List",
+      "path": "/api/futures/macd/list",
+      "category": "Indicator > Futures",
+      "doc_url": "https://docs.coinglass.com/reference/futures-macd-list",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Futures Basis",
+      "path": "/api/futures/basis/history",
+      "category": "Indicator > Futures",
+      "doc_url": "https://docs.coinglass.com/reference/basis",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request. Default: 1000, Maximum: 1000."
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Whale Index",
+      "path": "/api/futures/whale-index/history",
+      "category": "Indicator > Futures",
+      "doc_url": "https://docs.coinglass.com/reference/whale-index",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results per request. Default 1000, Max 1000"
+        },
+        {
+          "name": "start_time",
+          "type": "integer",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "integer",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "CGDI Index",
+      "path": "/api/futures/cgdi-index/history",
+      "category": "Indicator > Futures",
+      "doc_url": "https://docs.coinglass.com/reference/cgdi-index",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "CDRI Index",
+      "path": "/api/futures/cdri-index/history",
+      "category": "Indicator > Futures",
+      "doc_url": "https://docs.coinglass.com/reference/cdri-index",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Average True Range",
+      "path": "/api/futures/indicators/avg-true-range",
+      "category": "Indicator > Futures",
+      "doc_url": "https://docs.coinglass.com/reference/futures-indicators-avg-true-range",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results per request. Default: 1000 Max:1000"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "window",
+          "type": "integer",
+          "required": false,
+          "description": "Window size — defines the number of data points used for indicator calculation (e.g., 14 for ATR)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Coinbase Premium Index",
+      "path": "/api/coinbase-premium-index",
+      "category": "Indicator > Spot",
+      "doc_url": "https://docs.coinglass.com/reference/coinbase-premium-index",
+      "parameters": [
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Data aggregation time interval. Supported values: 1m, 3m, 5m, 15m, 30m, 1h, 4h, 6h, 8h, 12h, 1d, 1w."
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request. Default: 1000, Maximum: 1000."
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Bitfinex Margin Long/Short",
+      "path": "/api/bitfinex-margin-long-short",
+      "category": "Indicator > Spot",
+      "doc_url": "https://docs.coinglass.com/reference/bitfinex-margin-long-short",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": false,
+          "description": "Coin symbol"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": false,
+          "description": "Time interval"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request. Default: 1000, Maximum: 1000."
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Borrow Interest Rate",
+      "path": "/api/borrow-interest-rate/history",
+      "category": "Indicator > Spot",
+      "doc_url": "https://docs.coinglass.com/reference/borrow-interest-rate",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results per request. Default: 1000, Maximum: 1000."
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "AHR999",
+      "path": "/api/index/ahr999",
+      "category": "Indicator > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/ahr999",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Bull Market Peak Indicators",
+      "path": "/api/bull-market-peak-indicator",
+      "category": "Indicator > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/bull-market-peak-indicator",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Puell-Multiple",
+      "path": "/api/index/puell-multiple",
+      "category": "Indicator > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/puell-multiple",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Stock-to-Flow Model",
+      "path": "/api/index/stock-flow",
+      "category": "Indicator > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/stock-flow",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Pi Cycle Top Indicator",
+      "path": "/api/index/pi-cycle-indicator",
+      "category": "Indicator > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/pi",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Golden-Ratio-Multiplier",
+      "path": "/api/index/golden-ratio-multiplier",
+      "category": "Indicator > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/golden-ratio-multiplier",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin Profitable Days",
+      "path": "/api/index/bitcoin/profitable-days",
+      "category": "Indicator > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/bitcoin-profitable-days",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin Rainbow Chart",
+      "path": "/api/index/bitcoin/rainbow-chart",
+      "category": "Indicator > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/bitcoin-rainbow-chart",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Crypto Fear & Greed Index",
+      "path": "/api/index/fear-greed-history",
+      "category": "Indicator > Market",
+      "doc_url": "https://docs.coinglass.com/reference/cryptofear-greedindex",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "StableCoin MarketCap History",
+      "path": "/api/index/stableCoin-marketCap-history",
+      "category": "Indicator > Market",
+      "doc_url": "https://docs.coinglass.com/reference/stablecoin-marketcap-history",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin Bubble Index",
+      "path": "/api/index/bitcoin/bubble-index",
+      "category": "Indicator > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/bitcoin-bubble-index",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Two Year MA Multiplier",
+      "path": "/api/index/2-year-ma-multiplier",
+      "category": "Indicator > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/tow-year-ma-multiplier",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "200-Week Moving Avg Heatmap",
+      "path": "/api/index/200-week-moving-average-heatmap",
+      "category": "Indicator > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/tow-hundred-week-moving-avg-heatmap",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Altcoin Season Index",
+      "path": "/api/index/altcoin-season",
+      "category": "Indicator > Market",
+      "doc_url": "https://docs.coinglass.com/reference/altcoin-season-index",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin Short Term Holder SOPR",
+      "path": "/api/index/bitcoin-sth-sopr",
+      "category": "Indicator > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/bitcoin-short-term-holder-sopr",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin Long Term Holder SOPR",
+      "path": "/api/index/bitcoin-lth-sopr",
+      "category": "Indicator > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/bitcoin-long-term-holder-sopr",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin Short Term Holder Realized Price",
+      "path": "/api/index/bitcoin-sth-realized-price",
+      "category": "Indicator > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/bitcoin-short-term-holder-realized-price",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin Long Term Holder Realized Price",
+      "path": "/api/index/bitcoin-lth-realized-price",
+      "category": "Indicator > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/bitcoin-long-term-holder-realized-price",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin Short Term Holder Supply",
+      "path": "/api/index/bitcoin-short-term-holder-supply",
+      "category": "Indicator > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/bitcoin-short-term-holder-supply",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin Long Term Holder Supply",
+      "path": "/api/index/bitcoin-long-term-holder-supply",
+      "category": "Indicator > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/bitcoin-long-term-holder-supply",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin RHODL Ratio",
+      "path": "/api/index/bitcoin-rhodl-ratio",
+      "category": "Indicator > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/bitcoin-rhodl-ratio",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin Reserve Risk",
+      "path": "/api/index/bitcoin-reserve-risk",
+      "category": "Indicator > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/bitcoin-reserve-risk",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin Active Addresses",
+      "path": "/api/index/bitcoin-active-addresses",
+      "category": "Indicator > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/bitcoin-active-addresses",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin New Addresses",
+      "path": "/api/index/bitcoin-new-addresses",
+      "category": "Indicator > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/bitcoin-new-addresses",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin Net Unrealized PNL",
+      "path": "/api/index/bitcoin-net-unrealized-profit-loss",
+      "category": "Indicator > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/bitcoin-net-unrealized-profitloss-nupl",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin Correlations",
+      "path": "/api/index/bitcoin-correlation",
+      "category": "Indicator > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/btc-correlations-gld-iwm-qqq-spy-tlt",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin Macro Oscillator (BMO)",
+      "path": "/api/index/bitcoin-macro-oscillator",
+      "category": "Indicator > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/bitcoin-macro-oscillator-bmo",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Options/Futures OI Ratio",
+      "path": "/api/index/option-vs-futures-oi-ratio",
+      "category": "Indicator > Market",
+      "doc_url": "https://docs.coinglass.com/reference/optionsfutures-oi-ratio",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin vs Global M2 Supply & Growth",
+      "path": "/api/index/bitcoin-vs-global-m2-growth",
+      "category": "Indicator > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/bitcoin-vs-global-m2-supply-growth",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin vs US M2 Supply & Growth",
+      "path": "/api/index/bitcoin-vs-us-m2-growth",
+      "category": "Indicator > Bitcoin",
+      "doc_url": "https://docs.coinglass.com/reference/bitcoin-vs-us-m2-supply-growth",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Bitcoin Dominance",
+      "path": "/api/index/bitcoin-dominance",
+      "category": "Indicator > Market",
+      "doc_url": "https://docs.coinglass.com/reference/bitcoin-dominance",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Exchanges Assets Transparency",
+      "path": "/api/exchange_assets_transparency/list",
+      "category": "Indicator > Market",
+      "doc_url": "https://docs.coinglass.com/reference/exchanges-assets-transparency",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "Futures vs Spot Volume Ratio",
+      "path": "/api/futures_spot_volume_ratio",
+      "category": "Indicator > Market",
+      "doc_url": "https://docs.coinglass.com/reference/futures-spot-volume-ratio",
+      "parameters": [
+        {
+          "name": "exchange_list",
+          "type": "string",
+          "required": false,
+          "description": "Comma-separated exchange names"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results per request.Default: 1000, Maximum: 1000."
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Economic Data",
+      "path": "/api/calendar/economic-data",
+      "category": "Other",
+      "doc_url": "https://docs.coinglass.com/reference/economic-data",
+      "parameters": [
+        {
+          "name": "start_time",
+          "type": "integer",
+          "required": false,
+          "description": "Start timestamp in milliseconds. The maximum supported range is up to 15 days before the current time."
+        },
+        {
+          "name": "end_time",
+          "type": "integer",
+          "required": false,
+          "description": "End timestamp in milliseconds. The maximum supported range is up to 15 days after the current time."
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "required": false,
+          "description": "Supported language :  'en' or  'zh'"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "News",
+      "path": "/api/article/list",
+      "category": "Other",
+      "doc_url": "https://docs.coinglass.com/reference/article-list",
+      "parameters": [
+        {
+          "name": "start_time",
+          "type": "integer",
+          "required": false,
+          "description": "Start timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "end_time",
+          "type": "integer",
+          "required": false,
+          "description": "End timestamp in milliseconds (e.g., 1641522717000)."
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "required": false,
+          "description": "Supported languages: 'en', 'zh', 'zh-tw'"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Current page number"
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of items returned per page"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Futures Coin NetFlow",
+      "path": "/api/furures/coin/netflow",
+      "category": "Futures > Taker Buy/Sell",
+      "doc_url": "https://docs.coinglass.com/reference/futures-coin-netflow",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": false,
+          "description": "Time interval"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds"
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "ATR List",
+      "path": "/api/futures/avg-true-range/list",
+      "category": "Indicator > Futures",
+      "doc_url": "https://docs.coinglass.com/reference/atr-list",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "TD Sequential",
+      "path": "/api/futures/indicators/td",
+      "category": "Indicator > Futures",
+      "doc_url": "https://docs.coinglass.com/reference/td-sequential",
+      "parameters": [
+        {
+          "name": "exchange",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name, e.g. Binance"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair symbol, e.g. BTCUSDT"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results"
+        },
+        {
+          "name": "start_time",
+          "type": "integer",
+          "required": false,
+          "description": "Start timestamp"
+        },
+        {
+          "name": "end_time",
+          "type": "integer",
+          "required": false,
+          "description": "End timestamp"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Hyperliquid Long/Short Ratio History",
+      "path": "/api/hyperliquid/global-long-short-account-ratio/history",
+      "category": "Futures > Hyperliquid",
+      "doc_url": "https://docs.coinglass.com/reference/hyperliquid-long-short-ratio",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Time interval"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "Number of results"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds"
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "Spot Coin NetFlow",
+      "path": "/api/spot/coin/netflow",
+      "category": "Spot > Taker Buy/Sell",
+      "doc_url": "https://docs.coinglass.com/reference/spot-coin-netflow",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": false,
+          "description": "Time interval"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp in milliseconds"
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp in milliseconds"
+        }
+      ],
+      "method": "GET"
+    }
+  ]
+}

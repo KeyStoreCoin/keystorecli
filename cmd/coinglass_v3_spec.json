@@ -1,0 +1,861 @@
+{
+  "version": "v3",
+  "base_url": "https://open-api.coinglass.com",
+  "auth_header": "CG-API-KEY",
+  "categories": [
+    "V3 > Indicator",
+    "V3 > Market",
+    "V3 > Index",
+    "V3 > Liquidation",
+    "V3 > Options",
+    "V3 > ETF"
+  ],
+  "endpoints": [
+    {
+      "title": "V3 Instruments",
+      "path": "/public/v2/instrument",
+      "category": "V3 > Market",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "V3 OI OHLC History",
+      "path": "/public/v2/indicator/open_interest_ohlc",
+      "category": "V3 > Indicator",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "ex",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name, e.g. Binance"
+        },
+        {
+          "name": "pair",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair, e.g. BTCUSDT"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Interval: m1,m5,m15,m30,h1,h4,h12,h24"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp (seconds)"
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp (seconds)"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Price OHLC History",
+      "path": "/public/v2/indicator/price_ohlc",
+      "category": "V3 > Indicator",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "ex",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name"
+        },
+        {
+          "name": "pair",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Interval: m1,m5,m15,m30,h1,h4,h12,h24"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp (seconds)"
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp (seconds)"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Aggregated OI OHLC",
+      "path": "/public/v2/indicator/open_interest_aggregated_ohlc",
+      "category": "V3 > Indicator",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol, e.g. BTC"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Interval: m1,m5,m15,m30,h1,h4,h12,h24"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp (seconds)"
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp (seconds)"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Funding Rate OHLC",
+      "path": "/public/v2/indicator/funding_ohlc",
+      "category": "V3 > Indicator",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "ex",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name"
+        },
+        {
+          "name": "pair",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Interval"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp (seconds)"
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp (seconds)"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Liquidation by Symbol",
+      "path": "/public/v2/indicator/liquidation_symbol",
+      "category": "V3 > Indicator",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Interval"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp"
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Funding Avg",
+      "path": "/public/v2/indicator/funding_avg",
+      "category": "V3 > Indicator",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Interval"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp"
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Liquidation by Pair",
+      "path": "/public/v2/indicator/liquidation_pair",
+      "category": "V3 > Indicator",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "ex",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name"
+        },
+        {
+          "name": "pair",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Interval"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp"
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Long/Short Accounts",
+      "path": "/public/v2/indicator/long_short_accounts",
+      "category": "V3 > Indicator",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "ex",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name"
+        },
+        {
+          "name": "pair",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Interval"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp"
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Long/Short by Symbol",
+      "path": "/public/v2/indicator/long_short_symbol",
+      "category": "V3 > Indicator",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Interval"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp"
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Top Long/Short Account Ratio",
+      "path": "/public/v2/indicator/top_long_short_account_ratio",
+      "category": "V3 > Indicator",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "ex",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name"
+        },
+        {
+          "name": "pair",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Interval"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp"
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Top Long/Short Position Ratio",
+      "path": "/public/v2/indicator/top_long_short_position_ratio",
+      "category": "V3 > Indicator",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "ex",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name"
+        },
+        {
+          "name": "pair",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Interval"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp"
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Perpetual Market",
+      "path": "/public/v2/perpetual_market",
+      "category": "V3 > Market",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": false,
+          "description": "Coin symbol"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Futures Market",
+      "path": "/public/v2/futures_market",
+      "category": "V3 > Market",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": false,
+          "description": "Coin symbol"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Futures Statistics",
+      "path": "/public/v2/futures/statistics",
+      "category": "V3 > Market",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Futures Ticker",
+      "path": "/public/v2/futures/ticker",
+      "category": "V3 > Market",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": false,
+          "description": "Coin symbol"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Funding Rate",
+      "path": "/public/v2/funding",
+      "category": "V3 > Market",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": false,
+          "description": "Coin symbol"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Funding Rate Arbitrage",
+      "path": "/public/v2/futures/fundingRateArbitrage",
+      "category": "V3 > Market",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "usd",
+          "type": "string",
+          "required": false,
+          "description": "Investment principal"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Open Interest",
+      "path": "/public/v2/open_interest",
+      "category": "V3 > Market",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": false,
+          "description": "Coin symbol"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Coins Markets",
+      "path": "/public/v2/futures_coins_markets",
+      "category": "V3 > Market",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Coins Price Change",
+      "path": "/public/v2/futures_coins_price_change",
+      "category": "V3 > Market",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Futures Basis Chart",
+      "path": "/public/v2/futures_basis_chart",
+      "category": "V3 > Market",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "ex",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name"
+        },
+        {
+          "name": "pair",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Interval"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Futures Volume",
+      "path": "/public/v2/futures_vol",
+      "category": "V3 > Market",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": false,
+          "description": "Coin symbol"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Liquidation Top",
+      "path": "/public/v2/liquidation_top",
+      "category": "V3 > Liquidation",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Liquidation Map",
+      "path": "/public/v2/liqMap",
+      "category": "V3 > Liquidation",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "ex",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name"
+        },
+        {
+          "name": "pair",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair"
+        },
+        {
+          "name": "range",
+          "type": "string",
+          "required": false,
+          "description": "Time range: 1d,3d,7d"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Liquidation Heatmap",
+      "path": "/public/v2/liqHeatmap",
+      "category": "V3 > Liquidation",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "ex",
+          "type": "string",
+          "required": true,
+          "description": "Exchange name"
+        },
+        {
+          "name": "pair",
+          "type": "string",
+          "required": true,
+          "description": "Trading pair"
+        },
+        {
+          "name": "range",
+          "type": "string",
+          "required": false,
+          "description": "Time range"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Aggregated Liquidation Heatmap",
+      "path": "/public/v2/aggregate/liqHeatmap",
+      "category": "V3 > Liquidation",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol"
+        },
+        {
+          "name": "range",
+          "type": "string",
+          "required": false,
+          "description": "Time range"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Liquidation Info",
+      "path": "/public/v2/liquidation_info",
+      "category": "V3 > Liquidation",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "ex",
+          "type": "string",
+          "required": false,
+          "description": "Exchange name"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Liquidation Order",
+      "path": "/public/v2/liquidation_order",
+      "category": "V3 > Liquidation",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "ex",
+          "type": "string",
+          "required": false,
+          "description": "Exchange name"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": false,
+          "description": "Trading pair"
+        },
+        {
+          "name": "min_usd",
+          "type": "string",
+          "required": false,
+          "description": "Minimum USD amount"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Liquidation Exchange",
+      "path": "/public/v2/liquidation_ex",
+      "category": "V3 > Liquidation",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": false,
+          "description": "Coin symbol"
+        },
+        {
+          "name": "range",
+          "type": "string",
+          "required": false,
+          "description": "Time range: 1h,4h,12h,24h"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Liquidation History",
+      "path": "/public/v2/liquidation_history",
+      "category": "V3 > Liquidation",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "description": "Coin symbol"
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "required": true,
+          "description": "Interval"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "Start timestamp"
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "End timestamp"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Long/Short Ratio",
+      "path": "/public/v2/long_short",
+      "category": "V3 > Market",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "ex",
+          "type": "string",
+          "required": false,
+          "description": "Exchange name"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": false,
+          "description": "Coin symbol"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Options",
+      "path": "/public/v2/option",
+      "category": "V3 > Options",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": false,
+          "description": "Coin symbol"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Options OI History",
+      "path": "/public/v2/option_history",
+      "category": "V3 > Options",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": false,
+          "description": "Coin symbol"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Options Volume History",
+      "path": "/public/v2/option/vol/history",
+      "category": "V3 > Options",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": false,
+          "description": "Coin symbol"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Log-Log Regression",
+      "path": "/public/v2/index/log_log_regression",
+      "category": "V3 > Index",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [],
+      "method": "GET"
+    },
+    {
+      "title": "V3 Grayscale Market History",
+      "path": "/public/v2/index/grayscale_market_history",
+      "category": "V3 > Index",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": false,
+          "description": "Token symbol, e.g. ETC,LTC,BCH,SOL"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "title": "V3 ETF List",
+      "path": "/public/v2/etf/list",
+      "category": "V3 > ETF",
+      "doc_url": "https://coinglass.readme.io/reference",
+      "parameters": [],
+      "method": "GET"
+    }
+  ],
+  "total_endpoints": 38
+}
